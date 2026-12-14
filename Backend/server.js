@@ -21,6 +21,18 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
+app.get('/api/tasks', async (req, res) => {
+  try {
+    const [rows] = await pool.query('SELECT * FROM tasks ORDER BY id DESC');
+    res.json(rows);
+  } catch (err) {
+    console.error('Error fetching tasks:', err);
+    res.status(500).json({ error: 'Failed to fetch tasks' });
+  }
+});
+
+
+
 // Start the server
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

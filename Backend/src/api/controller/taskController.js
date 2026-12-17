@@ -1,4 +1,5 @@
-const pool = require('../db/db.config');
+import express from 'express';
+import pool from '../db/db.config.js';
 
 // Get all tasks
 const getAllTasks = async (req, res) => {

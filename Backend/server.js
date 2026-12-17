@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 const pool = require('./db/db.config');
+import taskRoutes from './api/routes/task.routes.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -9,6 +10,7 @@ const PORT = process.env.PORT || 5000;
 // Middleware: run before route handlers
 app.use(cors());
 app.use(express.json());
+app.use('/api/tasks', taskRoutes);
 
 // First route: check that server and MySQL pool work
 app.get('/api/health', async (req, res) => {
@@ -101,7 +103,6 @@ app.delete('/api/tasks/:id', async (req, res) => {
     res.status(500).json({ error: 'Failed to delete task' });
   }
 });
-
 
 
 // Start the server

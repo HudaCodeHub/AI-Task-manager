@@ -1,8 +1,15 @@
-const express = require('express');
-const cors = require('cors');
+import express from 'express';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import pool from './db/db.config.js';
+import taskRoutes from './routes/taskRoutes.js';
+
+
+const express = ('express');
+const cors = ('cors');
 require('dotenv').config();
-const pool = require('./db/db.config');
-import taskRoutes from './api/routes/task.routes.js';
+const pool = ('./db/db.config');
+
 
 const app = express();
 const PORT = process.env.PORT || 5000;

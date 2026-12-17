@@ -1,5 +1,5 @@
 import express from 'express';
-import pool from '../db/db.config.js';
+import pool from '../../../db/db.config.js';
 
 // Get all tasks
 const getAllTasks = async (req, res) => {
@@ -87,9 +87,4 @@ const deleteTask = async (req, res) => {
   }
 };
 
-module.exports = {
-  getAllTasks,
-  createTask,
-  updateTask,
-  deleteTask,
-};
+export { getAllTasks, createTask, updateTask, deleteTask };

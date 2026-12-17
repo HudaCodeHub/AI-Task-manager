@@ -1,9 +1,9 @@
 import express from "express";
-import { createTask, getTasks, updateTask, deleteTask } from "./task.controller.js";
+import { createTask, getAllTasks, updateTask, deleteTask } from "../controller/taskController.js";
 
 const router= express.Router();
 
-router.get("/", getTasks);
+router.get("/", getAllTasks);
 router.post("/", createTask);
 router.put("/:id", updateTask);
 router.delete("/:id", deleteTask);

@@ -3,6 +3,25 @@ import pool from '../../../db/db.config.js';
 
 // Get all tasks
 const getAllTasks = async (req, res) => {
+  const {status} = req.query;
+if(status) {
+    try {
+      const [rows] = await pool.query('SELECT * FROM tasks WHERE status = ? ORDER BY id DESC', [status]);
+      res.json(rows);
+    } catch (err) {
+      console.error('Error fetching tasks:', err);
+      res.status(500).json({ error: 'Failed to fetch tasks' });
+    }
+  } else {
+    try{
+      const [rows] = await pool.query('SELECT * FROM tasks ORDER BY id DESC');
+      res.json(rows);
+    }catch(err){
+      console.error('Error fetching tasks:', err);
+      res.status(500).json({ error: 'Failed to fetch tasks' });
+    }
+  };
+
   try {
     const [rows] = await pool.query('SELECT * FROM tasks ORDER BY id DESC');
     res.json(rows);

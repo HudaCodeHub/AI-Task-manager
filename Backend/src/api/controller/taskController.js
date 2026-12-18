@@ -43,11 +43,14 @@ const createTask = async (req, res) => {
 const updateTask = async (req, res) => {
   try {
     const { id } = req.params;
-    const { title, completed } = req.body;
+    const { title, status } = req.body;
 
     const [result] = await pool.query(
-      'UPDATE tasks SET title = COALESCE(?, title), completed = COALESCE(?, completed) WHERE id = ?',
-      [title ?? null, completed ?? null, id]
+      `UPDATE tasks
+       SET title = COALESCE(?, title),
+           status = COALESCE(?, status)
+       WHERE id = ?`,
+      [title ?? null, status ?? null, id]
     );
 
     if (result.affectedRows === 0) {
@@ -60,6 +63,7 @@ const updateTask = async (req, res) => {
     );
 
     res.json(updated[0]);
+
   } catch (err) {
     console.error('Error updating task:', err);
     res.status(500).json({ error: 'Failed to update task' });

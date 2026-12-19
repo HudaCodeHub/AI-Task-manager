@@ -32,28 +32,52 @@ const getAllTasks = async (req, res) => {
 
 
 // Create a new task
+// Create a new task
 const createTask = async (req, res) => {
   try {
-    const { title } = req.body;
+    const { title, priority, due_date } = req.body;
 
+    // Validate title
     if (!title || !title.trim()) {
-      return res.status(400).json({ error: 'Title is required' });
+      return res.status(400).json({
+        error: 'Title is required'
+      });
     }
 
+    // Validate priority
+    const allowedPriorities = ['High', 'Medium', 'Low'];
+
+    if (priority && !allowedPriorities.includes(priority)) {
+      return res.status(400).json({
+        error: 'Priority must be High, Medium, or Low'
+      });
+    }
+
+    // Insert task into database
     const [result] = await pool.query(
-      'INSERT INTO tasks (title) VALUES (?)',
-      [title.trim()]
+      `INSERT INTO tasks (title, priority, due_date)
+       VALUES (?, ?, ?)`,
+      [
+        title.trim(),
+        priority || 'Medium',
+        due_date || null
+      ]
     );
 
+    // Retrieve created task
     const [created] = await pool.query(
       'SELECT * FROM tasks WHERE id = ?',
       [result.insertId]
     );
 
     res.status(201).json(created[0]);
+
   } catch (err) {
     console.error('Error creating task:', err);
-    res.status(500).json({ error: 'Failed to create task' });
+
+    res.status(500).json({
+      error: 'Failed to create task'
+    });
   }
 };
 
@@ -61,7 +85,7 @@ const createTask = async (req, res) => {
 const updateTask = async (req, res) => {
   try {
     const { id } = req.params;
-    const { title, status } = req.body;
+    const { title, status, priority, due_date } = req.body;
 
     const [result] = await pool.query(
       `UPDATE tasks

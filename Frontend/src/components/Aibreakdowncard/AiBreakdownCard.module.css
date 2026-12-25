@@ -1,0 +1,83 @@
+.aiCard {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.aiHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.aiHeader h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.aiIcon {
+  color: var(--primary);
+}
+
+.aiForm {
+  display: flex;
+  gap: 10px;
+}
+
+.aiForm input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.aiForm input:focus {
+  outline: 2px solid var(--primary);
+  border-color: transparent;
+}
+
+.btnSecondary {
+  background-color: #eef2ff;
+  color: var(--primary);
+  border: 1px solid #c7d2fe;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnSecondary:hover:not(:disabled) {
+  background-color: #e0e7ff;
+}
+
+.btnSecondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  margin-top: 10px;
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+
+.subtaskList {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.subtaskItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}

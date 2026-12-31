@@ -1,4 +1,5 @@
 import { ClipboardList, Clock, CheckCircle2 } from "lucide-react";
+import "./StatsGrid.css";
 
 export default function StatsGrid({ totalCount, inProgressCount, completedCount }) {
   return (

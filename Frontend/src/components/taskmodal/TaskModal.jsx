@@ -1,4 +1,5 @@
 import { X } from "lucide-react";
+import "./TaskModal.css";
 
 export default function TaskModal({
   isOpen,

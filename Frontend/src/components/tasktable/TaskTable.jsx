@@ -1,4 +1,5 @@
 import { Search, Filter, Pencil, Trash2 } from "lucide-react";
+import "./TaskTable.css";
 
 function formatDate(dateString) {
   if (!dateString) return "No due date";

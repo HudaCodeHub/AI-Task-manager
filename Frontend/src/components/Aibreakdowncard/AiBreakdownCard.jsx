@@ -1,12 +1,7 @@
 import { Sparkles } from "lucide-react";
 import styles from "./AiBreakdownCard.module.css";
 
-// Replace:
-// className="ai-card"       -> className={styles.aiCard}
-// className="ai-header"     -> className={styles.aiHeader}
-// className="ai-icon"       -> className={styles.aiIcon}
-// className="ai-form"       -> className={styles.aiForm}
-// className="btn-secondary" -> className={styles.btnSecondary}
+
 export default function AiBreakdownCard({
   goal,
   onGoalChange,

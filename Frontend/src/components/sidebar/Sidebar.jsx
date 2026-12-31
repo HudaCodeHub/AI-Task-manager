@@ -1,4 +1,5 @@
 import { CheckSquare, Home, ListTodo, CheckCircle2 } from "lucide-react";
+import "./Sidebar.css";
 
 export default function Sidebar({ activeNav, onSelectNav }) {
   return (
